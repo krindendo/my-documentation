@@ -18,21 +18,21 @@ import {
 import { sideNavigation } from "@/config/navigation";
 import { Logo } from "@/components/logo";
 import { Separator } from "@/components/ui/separator";
-import { SidebarSelectSitePath } from "./sidebar-select-site-path";
+import {
+  SidebarSelectSitePath,
+  sectionFromPathname,
+} from "./sidebar-select-site-path";
 import { usePathname } from "next/navigation";
-import { useSelectPath } from "./select-path-provider";
 import Link from "next/link";
-
-export type NavigationKeys = "docs" | "guides" | "algorithms";
 
 export function SiteSidebar({
   ...props
 }: React.ComponentProps<typeof Sidebar>) {
   const pathname = usePathname();
 
-  const { selectedNavigation } = useSelectPath();
-
-  const sideNavigationSection = sideNavigation[selectedNavigation];
+  // The URL decides which section the sidebar shows
+  const section = sectionFromPathname(pathname);
+  const sideNavigationSection = sideNavigation[section];
 
   return (
     <Sidebar {...props}>
@@ -42,7 +42,7 @@ export function SiteSidebar({
             <Logo className="text-black" />
           </SidebarMenuItem>
           <SidebarMenuItem className="px-3 py-2">
-            <SidebarSelectSitePath />
+            <SidebarSelectSitePath value={section} />
           </SidebarMenuItem>
           <Separator />
         </SidebarMenu>
@@ -62,7 +62,7 @@ export function SiteSidebar({
                           asChild
                           isActive={item.link === pathname}
                         >
-                          <Link href={item.link ?? "#"} prefetch={true}>
+                          <Link href={item.link ?? "#"}>
                             {item.label}
                           </Link>
                         </SidebarMenuSubButton>

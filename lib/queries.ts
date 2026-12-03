@@ -2,20 +2,19 @@ import { allGuides } from "@/.content-collections/generated";
 
 const PER_PAGE = 20;
 
-export const getSearchResults = async (searchTerm: string, page: number) => {
-  let guides;
+// The content is fixed at build time, so filter and sort it once, not on
+// every request. Newest first.
+const publishedGuides = allGuides
+  .filter((guide) => guide.published)
+  .toSorted((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
+
+export const getSearchResults = (searchTerm: string, page: number) => {
+  let guides = publishedGuides;
   if (page === 0) page = 1;
 
-  guides = allGuides
-    .filter((guide) => guide.published)
-    .sort((a, b) =>
-      a.publishedAt.getTime() < b.publishedAt.getTime() ? 1 : -1
-    );
-
   if (searchTerm) {
-    guides = guides.filter((guide) =>
-      guide.title.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const term = searchTerm.toLowerCase();
+    guides = guides.filter((guide) => guide.title.toLowerCase().includes(term));
   }
 
   const guidesLength = guides.length;

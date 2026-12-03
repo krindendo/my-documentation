@@ -1,4 +1,4 @@
-import { Icons } from "@/components/icons";
+import { ChevronLeft } from "lucide-react";
 import { Mdx } from "@/components/mdx";
 import { PageHeader } from "@/components/page-header";
 import { TableOfContents } from "@/components/table-of-contents";
@@ -32,6 +32,10 @@ export const generateMetadata = async ({
   });
 };
 
+// Pre-render every guide at build time instead of on each request.
+export const generateStaticParams = (): { slug: string }[] =>
+  allGuides.map((page) => ({ slug: page.slugAsPath }));
+
 export default async function GuidePage({ params }: GuidePageProperties) {
   const path = (await params).slug || "";
   const page = allGuides.find(({ slugAsPath }) => slugAsPath === path);
@@ -56,7 +60,7 @@ export default async function GuidePage({ params }: GuidePageProperties) {
                 href="/guides"
                 className={cn(buttonVariants({ variant: "ghost" }))}
               >
-                <Icons.chevronLeft className="mr-2 h-4 w-4" />
+                <ChevronLeft className="mr-2 h-4 w-4" />
                 See all guides
               </Link>
             </div>

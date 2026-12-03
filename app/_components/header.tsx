@@ -1,6 +1,6 @@
 "use client";
 
-import { Icons } from "@/components/icons";
+import { GitHubIcon } from "@/components/icons";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
@@ -9,12 +9,13 @@ import { PanelLeft } from "lucide-react";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 
+const navItems = [
+  { link: "/docs", label: "Documentation" },
+  { link: "/guides", label: "Guides" },
+  { link: "/algorithms", label: "Algorithms" },
+];
+
 export function SiteHeader() {
-  const navItems = [
-    { link: "/docs", label: "Documentation" },
-    { link: "/guides", label: "Guides" },
-    { link: "/algorithms", label: "Algorithms" },
-  ];
   const segment = useSelectedLayoutSegment();
 
   const { toggleSidebar } = useSidebar();
@@ -26,16 +27,15 @@ export function SiteHeader() {
         <Button
           onClick={() => toggleSidebar()}
           variant="ghost"
-          className="h-8 w-8 px-0 sm:hidden"
+          className="h-8 w-8 px-0 md:hidden"
         >
           <PanelLeft />
         </Button>
         <div className="ml-auto flex items-center gap-5">
           <ul role="list" className="hidden sm:flex items-center gap-8">
-            {navItems.map((item, index) => (
-              <li key={index}>
+            {navItems.map((item) => (
+              <li key={item.link}>
                 <Link
-                  key={index}
                   href={item.link}
                   prefetch={true}
                   className={cn(
@@ -61,7 +61,7 @@ export function SiteHeader() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <Icons.gitHub className="h-8 w-8" />
+                <GitHubIcon className="h-8 w-8" />
               </a>
             </Button>
           </div>

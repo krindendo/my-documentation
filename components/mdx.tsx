@@ -1,6 +1,7 @@
 import { MDXContent } from "@content-collections/mdx/react";
 import Image from "next/image";
 import Link from "next/link";
+import { isValidElement } from "react";
 import type { ComponentProps, HTMLProps } from "react";
 import { MdxCard } from "./mdx-card";
 //import { Icons } from "./icons";
@@ -14,6 +15,11 @@ const a = ({ href, ...properties }: HTMLProps<HTMLAnchorElement>) => {
 
   if (href.startsWith("/")) {
     return <Link href={href} {...properties} prefetch={true} />;
+  }
+
+  // In-page links (like the heading anchors) stay in the same tab
+  if (href.startsWith("#")) {
+    return <a {...properties} href={href} />;
   }
 
   return (
@@ -39,6 +45,18 @@ const img = (properties: HTMLProps<HTMLImageElement>) => {
       className="overflow-hidden rounded"
     />
   );
+};
+
+// rehype-code adds a `language-xxx` class to the <code> element. Read it here
+// on the server, where `children` is always a real element, and pass the
+// client CodeBox only what it uses (not the other `pre` props, like the icon).
+const pre = ({ children }: HTMLProps<HTMLPreElement>) => {
+  const codeClassName = isValidElement<{ className?: string }>(children)
+    ? children.props.className
+    : undefined;
+  const language = codeClassName?.match(/language-(\S+)/)?.[1] ?? "";
+
+  return <CodeBox language={language.toUpperCase()}>{children}</CodeBox>;
 };
 
 const table = ({ ...properties }: HTMLProps<HTMLTableElement>) => (
@@ -78,7 +96,7 @@ export const Mdx = ({
         table,
         tr,
         Callout,
-        pre: CodeBox,
+        pre,
         MdxCard,
         //...Icons,
         ...components,

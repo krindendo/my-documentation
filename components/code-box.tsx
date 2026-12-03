@@ -1,9 +1,8 @@
 "use client";
 
-import { Files } from "lucide-react";
+import { Check, Files } from "lucide-react";
 import type { FC, PropsWithChildren, ReactElement, ReactNode } from "react";
-import { Fragment, isValidElement, useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
+import { Fragment, isValidElement, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
@@ -59,29 +58,19 @@ const transformCode = (code: ReactNode): ReactNode => {
 };
 
 interface CodeBoxProps {
-  className?: string;
+  // Worked out on the server by the `pre` mapping in components/mdx.tsx
+  language: string;
 }
 
-const CodeBox: FC<PropsWithChildren<CodeBoxProps>> = ({ children }) => {
+const CodeBox: FC<PropsWithChildren<CodeBoxProps>> = ({
+  language,
+  children,
+}) => {
   const ref = useRef<HTMLPreElement>(null);
-  const [language, setLanguage] = useState("");
 
-  const [, copyToClipboard] = useCopyToClipboard();
+  const [copied, copyToClipboard] = useCopyToClipboard();
 
-  const onCopy = async () => {
-    if (ref.current?.textContent) {
-      copyToClipboard(ref.current.textContent);
-      toast.success("Copied to clipboard");
-    }
-  };
-
-  useEffect(() => {
-    const className = ref.current?.children[0].className;
-
-    const matches = className?.match(/language-(?<language>.*)/);
-    const _language = matches?.groups?.language ?? "";
-    setLanguage(_language.toUpperCase());
-  }, [ref]);
+  const onCopy = () => copyToClipboard(ref.current?.textContent ?? undefined);
 
   return (
     <div className="relative mb-4 mt-6 max-h-[650px] w-full overflow-x-auto rounded-lg border border-neutral-800 bg-zinc-900 py-4 dark:bg-zinc-900 scrollbar">
@@ -95,8 +84,12 @@ const CodeBox: FC<PropsWithChildren<CodeBoxProps>> = ({ children }) => {
           className="gap-1 px-3 py-1.5 font-medium"
           onClick={onCopy}
         >
-          <Files className="size-4" />
-          Copy to clipboard
+          {copied ? (
+            <Check className="size-4" />
+          ) : (
+            <Files className="size-4" />
+          )}
+          {copied ? "Copied" : "Copy to clipboard"}
         </Button>
       </div>
 

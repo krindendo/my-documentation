@@ -32,6 +32,16 @@ const rehypeCodeOptions: RehypeCodeOptions = {
   addLanguageClass: true,
 };
 
+// `_meta.path` uses the OS path separator (backslash on Windows, "/"
+// elsewhere), so split on both to get the same slugs on every machine.
+const slugs = (path: string) => {
+  const slug = path.split(/[\\/]/);
+  return {
+    slug,
+    slugAsPath: slug.filter((s) => s !== "index").join("/"),
+  };
+};
+
 const docs = defineCollection({
   name: "docs",
   directory: "content/docs",
@@ -56,11 +66,7 @@ const docs = defineCollection({
       ...page,
       body,
       date: new Date(page.date),
-      slug: page._meta.path.split("\\"),
-      slugAsPath: page._meta.path
-        .split("\\")
-        .filter((s) => s !== "index")
-        .join("/"),
+      ...slugs(page._meta.path),
     };
   },
 });
@@ -89,11 +95,7 @@ const algorithms = defineCollection({
       ...page,
       body,
       date: new Date(page.date),
-      slug: page._meta.path.split("\\"),
-      slugAsPath: page._meta.path
-        .split("\\")
-        .filter((s) => s !== "index")
-        .join("/"),
+      ...slugs(page._meta.path),
     };
   },
 });
@@ -122,11 +124,7 @@ const guides = defineCollection({
       ...page,
       body,
       publishedAt: new Date(page.publishedAt),
-      slug: page._meta.path.split("\\"),
-      slugAsPath: page._meta.path
-        .split("\\")
-        .filter((s) => s !== "index")
-        .join("/"),
+      ...slugs(page._meta.path),
     };
   },
 });

@@ -1,7 +1,7 @@
 import * as React from "react";
 
 import Link from "next/link";
-import { Icons } from "@/components/icons";
+import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 
 export function SiteFooter() {
   return (
@@ -13,14 +13,14 @@ export function SiteFooter() {
           target="_blank"
           className="inline-flex items-center gap-0.5 rounded-sm p-3 hover:bg-gray-100"
         >
-          <Icons.gitHub width={20} height={20} />
+          <GitHubIcon width={20} height={20} />
         </Link>
         <Link
           href="https://rs.linkedin.com/in/marko-samek"
           target="_blank"
           className="inline-flex items-center gap-0.5 rounded-sm p-3 hover:bg-gray-100"
         >
-          <Icons.linkedIn width={20} height={20} />
+          <LinkedInIcon width={20} height={20} />
         </Link>
       </div>
     </footer>

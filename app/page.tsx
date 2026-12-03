@@ -1,5 +1,13 @@
 import { Card, CardDescription, CardTitle } from "./_components/card";
-import { Icons } from "@/components/icons";
+import {
+  JavaScriptIcon,
+  NextjsIcon,
+  NodejsIcon,
+  PlanetScaleIcon,
+  ReactIcon,
+  TypeScriptIcon,
+  VueIcon,
+} from "@/components/icons";
 
 export default async function HomePage() {
   return (
@@ -95,7 +103,7 @@ const frontend = [
     title: "JavaScript",
     description:
       "Scripting language for web development, but it is used everywhere",
-    icon: <Icons.javascript />,
+    icon: <JavaScriptIcon />,
     pattern: {
       y: -12,
       squares: [
@@ -109,7 +117,7 @@ const frontend = [
     title: "TypeScript",
     description:
       "Statically typed superset of JavaScript that enhances code quality.",
-    icon: <Icons.typescript />,
+    icon: <TypeScriptIcon />,
     pattern: {
       y: 0,
       squares: [
@@ -122,7 +130,7 @@ const frontend = [
     href: "/docs/react",
     title: "React",
     description: "Library for building web and native user interfaces.",
-    icon: <Icons.react />,
+    icon: <ReactIcon />,
     pattern: {
       y: -8,
       squares: [
@@ -136,7 +144,7 @@ const frontend = [
     title: "Next.js",
     description:
       "The React framework for building full-stack web applications.",
-    icon: <Icons.nextjs />,
+    icon: <NextjsIcon />,
     pattern: {
       y: 8,
       squares: [
@@ -149,7 +157,7 @@ const frontend = [
     href: "/docs/react-native",
     title: "React Native",
     description: "Native apps with React",
-    icon: <Icons.react />,
+    icon: <ReactIcon />,
     pattern: {
       y: 16,
       squares: [
@@ -162,7 +170,7 @@ const frontend = [
     href: "/docs/vue",
     title: "Vue",
     description: "JavaScript framework for building user interfaces.",
-    icon: <Icons.vue />,
+    icon: <VueIcon />,
     pattern: {
       y: -6,
       squares: [
@@ -179,7 +187,7 @@ const backend = [
     title: "Node.js",
     description:
       "Runtime environment that allows executing JavaScript code outside web browsers.",
-    icon: <Icons.nodejs />,
+    icon: <NodejsIcon />,
     pattern: {
       y: 32,
       squares: [
@@ -196,7 +204,7 @@ const database = [
     title: "MySql",
     description:
       "Relational database management system, known for its speed, reliability.",
-    icon: <Icons.planetScale />,
+    icon: <PlanetScaleIcon />,
     pattern: {
       y: 22,
       squares: [[0, 1]],

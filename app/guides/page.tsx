@@ -18,7 +18,7 @@ export default async function GuidesPage(props: {
   searchParams: SearchParams;
 }) {
   const { search, page } = await props.searchParams;
-  const guides = await getSearchResults(search, safeStringToInteger(page));
+  const guides = getSearchResults(search, safeStringToInteger(page));
 
   return (
     <div className="py-6 lg:py-10 container max-w-5xl">
